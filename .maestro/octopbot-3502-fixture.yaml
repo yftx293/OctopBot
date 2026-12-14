@@ -3,7 +3,7 @@ appId: com.tencent.octopbot
 ---
 - extendedWaitUntil:
     visible:
-      id: 'header-menu'
+      id: 'select-expert'
     timeout: 240000
 - tapOn:
     id: 'header-menu'
@@ -17,6 +17,7 @@ appId: com.tencent.octopbot
     id: 'drawer-group-planning'
 - assertNotVisible:
     id: 'drawer-thread-research-thread'
+    label: 'Home: research starts collapsed'
 - assertNotVisible:
     id: 'drawer-thread-writing-thread'
 - assertNotVisible:

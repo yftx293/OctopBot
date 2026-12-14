@@ -21,5 +21,5 @@ adb reverse tcp:4113 tcp:4113
 adb shell am start -W -a android.intent.action.VIEW \
   -d "'octopbot://dev-session?url=http%3A%2F%2F127.0.0.1%3A4113&token=drawer-test-only'" \
   com.tencent.octopbot
-MAESTRO_CLI_NO_ANALYTICS=1 maestro test --debug-output "$diag/maestro" \
+MAESTRO_CLI_NO_ANALYTICS=1 maestro test --debug-output "$diag/maestro-debug" --test-output-dir "$diag/maestro" --flatten-debug-output \
   --format junit --output "$diag/drawer-junit.xml" .maestro/octopbot-3502-fixture.yaml
