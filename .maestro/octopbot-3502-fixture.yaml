@@ -1,0 +1,60 @@
+# Fork-only Android verification against three seeded experts.
+appId: com.tencent.octopbot
+---
+- extendedWaitUntil:
+    visible:
+      id: 'header-menu'
+    timeout: 240000
+- tapOn:
+    id: 'header-menu'
+- extendedWaitUntil:
+    visible:
+      id: 'drawer-group-research'
+    timeout: 30000
+- assertVisible:
+    id: 'drawer-group-writing'
+- assertVisible:
+    id: 'drawer-group-planning'
+- assertNotVisible:
+    id: 'drawer-thread-research-thread'
+- assertNotVisible:
+    id: 'drawer-thread-writing-thread'
+- assertNotVisible:
+    id: 'drawer-thread-planning-thread'
+- tapOn:
+    id: 'drawer-group-research'
+- extendedWaitUntil:
+    visible:
+      id: 'drawer-thread-research-thread'
+    timeout: 10000
+- tapOn:
+    id: 'drawer-thread-research-thread'
+- extendedWaitUntil:
+    visible:
+      id: 'composer-input'
+    timeout: 30000
+- tapOn:
+    id: 'header-menu'
+- extendedWaitUntil:
+    visible:
+      id: 'drawer-thread-research-thread'
+    timeout: 10000
+- assertNotVisible:
+    id: 'drawer-thread-writing-thread'
+- assertNotVisible:
+    id: 'drawer-thread-planning-thread'
+- tapOn:
+    id: 'drawer-search'
+- inputText: 'Weekend'
+- extendedWaitUntil:
+    visible:
+      id: 'drawer-thread-planning-thread'
+    timeout: 10000
+- tapOn:
+    id: 'drawer-search-clear'
+- extendedWaitUntil:
+    visible:
+      id: 'drawer-thread-research-thread'
+    timeout: 10000
+- assertNotVisible:
+    id: 'drawer-thread-planning-thread'
